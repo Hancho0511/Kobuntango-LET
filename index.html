@@ -3213,7 +3213,7 @@
   // ==========================================
   // Kotoba Card & Meaning Map
   // ==========================================
-  function renderKotobaCardHtml(w, expanded = true) {
+  function renderKotobaCardHtml(w, expanded = true, showStarBtn = false) {
     const meaningsArr = (w.meanings && w.meanings.length)
       ? w.meanings
       : [{ text: w.meaning, red: true }];
@@ -3231,7 +3231,7 @@
             <span style="font-size:11px; color:var(--t-muted); font-weight:700;">${getSectionObj(w.section).label}・${escapeHtml(w.pos)}</span>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-            <button type="button" class="mini-pill kotoba-star-btn ${state.stars.includes(w.id) ? 'starred' : ''}" data-id="${w.id}" style="${state.stars.includes(w.id) ? 'color:#f59e0b; border-color:#f59e0b; font-weight:800;' : ''}">${state.stars.includes(w.id) ? '★ 苦手済み' : '☆ 苦手に入れる'}</button>
+            ${showStarBtn ? `<button type="button" class="mini-pill kotoba-star-btn ${state.stars.includes(w.id) ? 'starred' : ''}" data-id="${w.id}" style="${state.stars.includes(w.id) ? 'color:#f59e0b; border-color:#f59e0b; font-weight:800;' : ''}">${state.stars.includes(w.id) ? '★ 苦手済み' : '☆ 苦手に入れる'} <span style="font-size:10px; opacity:0.65;">(S)</span></button>` : ''}
             <button type="button" class="page-btn open-pdf-page-btn" data-page="${w.page}" data-pages="${pagesStr}" data-title="${escapeHtml(formatWordNumber(w) + ' ' + w.word)}">📖 実際のページを表示 (p.${w.page})</button>
           </div>
         </div>
@@ -3292,7 +3292,7 @@
         const wid = btn.dataset.id;
         toggleStar(wid);
         const nowStar = state.stars.includes(wid);
-        btn.textContent = nowStar ? '★ 苦手済み' : '☆ 苦手に入れる';
+        btn.innerHTML = `${nowStar ? '★ 苦手済み' : '☆ 苦手に入れる'} <span style="font-size:10px; opacity:0.65;">(S)</span>`;
         btn.style.color = nowStar ? '#f59e0b' : '';
         btn.style.borderColor = nowStar ? '#f59e0b' : '';
         btn.style.fontWeight = nowStar ? '800' : '';
@@ -3330,7 +3330,7 @@
         <span style="font-size:12px; font-weight:700; color:var(--t-muted);">単語詳細 (${formatWordNumber(w)})</span>
         <button id="closeKotobaModalBtn" type="button" class="mini-pill">✕ 閉じる</button>
       </div>
-      ${renderKotobaCardHtml(w, true)}
+      ${renderKotobaCardHtml(w, true, true)}
     `);
     const doBack = () => {
       activeKotobaContext = null;
@@ -3835,6 +3835,7 @@
                 <span class="star-icon">${isStar ? '★' : '☆'}</span>
                 <span class="star-label">${isStar ? '苦手に入っている' : '苦手に入れる'}</span>
               </button>
+              <span style="font-size:11px; color:var(--t-muted);">Enter：次へ ／ Sキーで★</span>
             </div>
           </div>
           ${renderKotobaCardHtml(w, true)}
@@ -4317,6 +4318,7 @@
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button id="writeNextBtn" class="btn-primary">次へ →</button>
               <button id="writeStarBtn" type="button" class="star-toggle-btn ${isStar ? 'starred' : ''}"><span class="star-icon">${isStar ? '★' : '☆'}</span><span class="star-label">${isStar ? '苦手に入っている' : '苦手に入れる'}</span></button>
+              <span style="font-size:11px; color:var(--t-muted); align-self:center;">Enter：次へ ／ Sキーで★</span>
             </div>
           </div>
           ${renderKotobaCardHtml(w, true)}
