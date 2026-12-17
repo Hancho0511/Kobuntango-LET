@@ -4080,8 +4080,7 @@
                     <div class="result-row-prompt">${h.promptText}</div>
                     <div class="result-row-wordline">
                       <span class="result-row-word">${h.answerText}</span>
-                      <button type="button" class="btn-primary speak-word-btn" style="padding:3px 10px; font-size:11px; border-radius:999px;" data-text="${h.word.word}">▶ 発音</button>
-                    </div>
+                      </div>
                     ${!h.ok ? `<div class="result-wrong-input">${h.input || '（未入力）'}</div>` : ''}
                     <div>
                       <button type="button" class="mini-pill toggle-result-kotoba-btn" data-idx="${idx}">ことばカード</button>
@@ -4383,8 +4382,7 @@
             <div class="t-sheet" style="margin-bottom:0; padding:14px 18px; border-left:3px solid ${r.ok ? 'var(--t-blue)' : 'var(--t-red)'};">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                 <span style="font-size:11px; font-weight:800; color:${r.ok ? 'var(--t-blue)' : 'var(--t-red)'};">${idx + 1}. <span class="${getWordBadgeClass(r.w)}">${formatWordNumber(r.w)}</span>${r.ok ? '○ 正解' : '× ちがう'}</span>
-                <div style="display:flex; gap:6px;"><button type="button" class="mini-pill open-pdf-page-btn" data-page="${r.w.page}" data-pages="${(r.w.pages || [r.w.page]).join(',')}" data-title="${escapeHtml(formatWordNumber(r.w) + ' ' + r.w.word)}">📖 p.${r.w.page}</button><button type="button" class="mini-pill test-card-btn" data-id="${r.w.id}">ことばカード</button><button class="mini-pill speak-word-btn" data-text="${r.w.word}">▶ 発音</button></div><button class="mini-pill speak-word-btn" data-text="${r.w.word}">▶ 発音</button>
-              </div>
+                <div style="display:flex; gap:6px;"><button type="button" class="mini-pill open-pdf-page-btn" data-page="${r.w.page}" data-pages="${(r.w.pages || [r.w.page]).join(',')}" data-title="${escapeHtml(formatWordNumber(r.w) + ' ' + r.w.word)}">📖 p.${r.w.page}</button><button type="button" class="mini-pill test-card-btn" data-id="${r.w.id}">ことばカード</button></div></div>
               <div style="font-size:16px; font-weight:900;">${r.w.word} <span style="font-size:13px; font-weight:500; color:var(--t-sub);">${r.w.kanji ? `【${r.w.kanji}】` : ''} ＝ ${r.w.meaning}</span></div>
               ${r.evalRes && r.evalRes.isMulti ? renderSlotResultsHtml(r.evalRes) : (!r.ok ? `<div style="font-size:11px; color:var(--t-red); margin-top:4px;">あなたの解答：${escapeHtml(r.val || '（未入力）')}</div>` : '')}
             </div>
