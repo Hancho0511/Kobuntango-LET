@@ -1682,6 +1682,7 @@
       color: #fff;
     }
     .pv-canvas-stage {
+      position: relative;
       flex: 1;
       min-height: 0;
       display: flex;
@@ -1692,6 +1693,46 @@
       border-radius: 10px;
       padding: 8px;
     }
+    .pv-side-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 40px;
+      height: 64px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(20, 18, 17, 0.52);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .pv-side-nav:hover:not(:disabled) {
+      background: rgba(158, 42, 59, 0.85);
+    }
+    .pv-side-nav:disabled {
+      opacity: 0.18;
+      cursor: not-allowed;
+    }
+    .pv-side-nav.left { left: 10px; }
+    .pv-side-nav.right { right: 10px; }
+    .pv-canvas-stage.zoom-mode .pv-side-nav { display: none; }
+    @keyframes pvSlideNextRTL {
+      from { transform: translateX(-22px); opacity: 0.35; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes pvSlidePrevRTL {
+      from { transform: translateX(22px); opacity: 0.35; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .pv-spread.pv-anim-next { animation: pvSlideNextRTL 0.18s ease-out; }
+    .pv-spread.pv-anim-prev { animation: pvSlidePrevRTL 0.18s ease-out; }
     .pv-canvas-stage.zoom-mode {
       display: block;
       overflow: auto;
@@ -2801,6 +2842,7 @@
       wordPages: opts.pages || [targetP],
       title: opts.title || (mode === 'joshiki' ? '古典常識（p.277–298）' : (mode === 'iikae' ? '出家する・死ぬの言い換え（p.60–61）' : `実際のページ（p.${targetP}）`)),
       zoomed: false,
+      animDir: null,
       returnToKotoba: opts.returnToKotoba || null,
       returnToKotobaOpts: opts.returnToKotobaOpts || null
     };
@@ -2841,8 +2883,8 @@
         </div>
         <div class="pv-nav-group">
           ${pv.spreads.length > 1 ? `
-            <button id="pvPrevBtn" class="mini-pill" ${hasPrev ? '' : 'disabled style="opacity:0.4;cursor:not-allowed;"'}>← 前の見開き</button>
-            <button id="pvNextBtn" class="mini-pill" ${hasNext ? '' : 'disabled style="opacity:0.4;cursor:not-allowed;"'}>次の見開き →</button>
+            <button id="pvNextBtn" class="mini-pill" title="次の見開きへ（左キー）" ${hasNext ? '' : 'disabled style="opacity:0.4;cursor:not-allowed;"'}>← 次の見開き</button>
+            <button id="pvPrevBtn" class="mini-pill" title="前の見開きへ（右キー）" ${hasPrev ? '' : 'disabled style="opacity:0.4;cursor:not-allowed;"'}>前の見開き →</button>
           ` : ''}
           <button id="pvZoomBtn" class="mini-pill">${pv.zoomed ? '🔍 全体表示' : '🔍 拡大'}</button>
           <button id="pvCloseBtn" class="mini-pill">✕ 閉じる</button>
@@ -2850,7 +2892,11 @@
       </div>
       ${pillsHtml}
       <div class="pv-canvas-stage ${pv.zoomed ? 'zoom-mode' : ''}">
-        <div class="pv-spread">
+        ${pv.spreads.length > 1 ? `
+          <button id="pvSideNextBtn" class="pv-side-nav left" aria-label="次の見開き" title="次の見開きへ（←）" ${hasNext ? '' : 'disabled'}>‹</button>
+          <button id="pvSidePrevBtn" class="pv-side-nav right" aria-label="前の見開き" title="前の見開きへ（→）" ${hasPrev ? '' : 'disabled'}>›</button>
+        ` : ''}
+        <div class="pv-spread ${pv.animDir === 'next' ? 'pv-anim-next' : (pv.animDir === 'prev' ? 'pv-anim-prev' : '')}">
           ${leftB64 ? `<img class="pv-img ${isSingle ? 'single' : ''} ${pv.zoomed ? 'zoomed' : ''}" src="data:image/webp;base64,${leftB64}" alt="古文単語315 p.${sp.left}" />` : ''}
           ${rightB64 ? `<img class="pv-img ${isSingle ? 'single' : ''} ${pv.zoomed ? 'zoomed' : ''}" src="data:image/webp;base64,${rightB64}" alt="古文単語315 p.${sp.right}" />` : ''}
         </div>
@@ -2869,20 +2915,30 @@
         closeModal();
       }
     });
+    const goPrevSpread = () => { if (!hasPrev) return; pv.spreadIdx--; pv.animDir = 'prev'; renderPageViewer(); };
+    const goNextSpread = () => { if (!hasNext) return; pv.spreadIdx++; pv.animDir = 'next'; renderPageViewer(); };
     const prevBtn = document.getElementById('pvPrevBtn');
-    if (prevBtn && hasPrev) prevBtn.addEventListener('click', () => { pv.spreadIdx--; renderPageViewer(); });
+    if (prevBtn && hasPrev) prevBtn.addEventListener('click', goPrevSpread);
     const nextBtn = document.getElementById('pvNextBtn');
-    if (nextBtn && hasNext) nextBtn.addEventListener('click', () => { pv.spreadIdx++; renderPageViewer(); });
+    if (nextBtn && hasNext) nextBtn.addEventListener('click', goNextSpread);
+    const sidePrevBtn = document.getElementById('pvSidePrevBtn');
+    if (sidePrevBtn && hasPrev) sidePrevBtn.addEventListener('click', goPrevSpread);
+    const sideNextBtn = document.getElementById('pvSideNextBtn');
+    if (sideNextBtn && hasNext) sideNextBtn.addEventListener('click', goNextSpread);
     const zoomBtn = document.getElementById('pvZoomBtn');
-    if (zoomBtn) zoomBtn.addEventListener('click', () => { pv.zoomed = !pv.zoomed; renderPageViewer(); });
+    if (zoomBtn) zoomBtn.addEventListener('click', () => { pv.zoomed = !pv.zoomed; pv.animDir = null; renderPageViewer(); });
     box.querySelectorAll('.pv-img').forEach(imgEl => {
-      imgEl.addEventListener('click', () => { pv.zoomed = !pv.zoomed; renderPageViewer(); });
+      imgEl.addEventListener('click', () => { pv.zoomed = !pv.zoomed; pv.animDir = null; renderPageViewer(); });
     });
     box.querySelectorAll('[data-jump]').forEach(btn => {
       btn.addEventListener('click', () => {
         const tp = Number(btn.dataset.jump);
         const idx = pv.spreads.findIndex(x => x.right === tp || x.left === tp);
-        if (idx >= 0) { pv.spreadIdx = idx; renderPageViewer(); }
+        if (idx >= 0) {
+          pv.animDir = idx > pv.spreadIdx ? 'next' : (idx < pv.spreadIdx ? 'prev' : null);
+          pv.spreadIdx = idx;
+          renderPageViewer();
+        }
       });
     });
   }
@@ -3513,8 +3569,9 @@
     const w = session.words[session.index];
     const isStar = state.stars.includes(w.id);
 
-    const frontText = state.direction === 'word_to_meaning' ? w.word : w.meaning;
-    const backText = state.direction === 'word_to_meaning' ? w.meaning : w.word;
+    const formatFlashMeaning = (str) => escapeHtml(str || '').replace(/\s*／\s*/g, ' ／<br>');
+    const frontText = state.direction === 'word_to_meaning' ? escapeHtml(w.word) : formatFlashMeaning(w.meaning);
+    const backText = state.direction === 'word_to_meaning' ? formatFlashMeaning(w.meaning) : escapeHtml(w.word);
 
     document.getElementById('app').innerHTML = `
       ${renderSubTopBar('01 フラッシュカード', `<span style="font-size:12px; font-weight:700; color:var(--t-sub);">問 ${session.index + 1} / ${session.words.length}</span>`)}
@@ -3522,11 +3579,11 @@
         <button id="flashStarBtn" style="position:absolute; top:16px; right:18px; background:none; border:none; font-size:24px; cursor:pointer; color:${isStar ? '#f59e0b' : 'var(--t-border-strong)'};" title="★ (Sキー)">★</button>
         <div style="font-size:11px; font-weight:700; color:var(--t-muted); margin-bottom:10px;"><span class="${getWordBadgeClass(w)}">${formatWordNumber(w)}</span>${getSectionObj(w.section).label}・${w.pos}</div>
         ${!session.flipped ? `
-          <div style="font-size:34px; font-weight:900; margin-bottom:10px;">${frontText}${state.direction === 'word_to_meaning' && w.kanji ? `<span class="quiz-kanji">【${w.kanji}】</span>` : ''}</div>
+          <div style="font-size:34px; font-weight:900; line-height:1.4; margin-bottom:10px;">${frontText}${state.direction === 'word_to_meaning' && w.kanji ? `<span class="quiz-kanji">【${w.kanji}】</span>` : ''}</div>
           <div style="font-size:11px; color:var(--t-muted);">クリックでめくる</div>
         ` : `
-          <div style="font-size:30px; font-weight:900; color:var(--t-blue); margin-bottom:10px;">${backText}</div>
-          <div style="font-size:13px; color:var(--t-sub); margin-bottom:14px;">${(w.meanings && w.meanings.length) ? w.meanings.map(m => m.text).join(' ／ ') : ''}</div>
+          <div style="font-size:30px; font-weight:900; line-height:1.4; color:var(--t-blue); margin-bottom:10px;">${backText}</div>
+          <div style="font-size:13px; color:var(--t-sub); line-height:1.6; margin-bottom:14px;">${(w.meanings && w.meanings.length) ? w.meanings.map(m => escapeHtml(m.text)).join(' ／<br>') : ''}</div>
           `}
       </div>
       <div style="display:flex; align-items:center; justify-content:space-between; margin-top:14px;">
@@ -4637,9 +4694,9 @@
 
   document.addEventListener('keydown', (e) => {
     if (activePageViewer) {
-      if (e.code === 'Escape') { closeModal(); return; }
-      if (e.code === 'ArrowLeft') { const b = document.getElementById('pvPrevBtn'); if (b && !b.disabled) b.click(); return; }
-      if (e.code === 'ArrowRight') { const b = document.getElementById('pvNextBtn'); if (b && !b.disabled) b.click(); return; }
+      if (e.code === 'Escape') { const b = document.getElementById('pvCloseBtn'); if (b) b.click(); else closeModal(); return; }
+      if (e.code === 'ArrowLeft') { const b = document.getElementById('pvNextBtn'); if (b && !b.disabled) b.click(); return; }
+      if (e.code === 'ArrowRight') { const b = document.getElementById('pvPrevBtn'); if (b && !b.disabled) b.click(); return; }
       return;
     }
     // Global S-key shortcut to toggle ★ 苦手 in all modes (skip while typing or with modifiers)
