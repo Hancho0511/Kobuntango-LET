@@ -1989,6 +1989,258 @@
       resize: vertical;
     }
 
+  
+    /* Surpass Yourself banner & mode */
+    .surpass-banner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 26px;
+      margin: 0 0 22px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(234, 179, 8, 0.45);
+      background: linear-gradient(135deg, #0b1324 0%, #15233d 60%, #1c2a44 100%);
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(11, 19, 36, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .surpass-banner:hover {
+      transform: translateY(-2px);
+      border-color: #f4c553;
+      box-shadow: 0 12px 30px rgba(11, 19, 36, 0.32);
+    }
+    .surpass-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #f4c553;
+      margin-bottom: 4px;
+    }
+    .surpass-banner-title {
+      margin: 0 0 4px;
+      font-size: 24px;
+      font-weight: 900;
+      color: #f6cd67;
+      letter-spacing: 0.01em;
+    }
+    .surpass-banner-sub {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+    .surpass-banner-desc {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin: 0;
+    }
+    .surpass-banner-icon {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f4c553;
+    }
+
+    .surpass-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .surpass-streak-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .surpass-subline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--t-sub);
+      margin-bottom: 14px;
+    }
+    .surpass-correct-stamp {
+      position: absolute;
+      top: 14px;
+      right: 22px;
+      width: 82px;
+      height: 82px;
+      border-radius: 16px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 46px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-7deg);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32);
+      pointer-events: none;
+      animation: surpassStampPop 0.24s cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+    @keyframes surpassStampPop {
+      0% { transform: scale(1.45) rotate(-14deg); opacity: 0; }
+      100% { transform: scale(1) rotate(-7deg); opacity: 1; }
+    }
+    .surpass-ans-card {
+      background: var(--t-surface);
+      border: 1px solid var(--t-border-strong);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 14px 0 12px;
+    }
+    .surpass-hero {
+      background: linear-gradient(135deg, #0b1324 0%, #15233d 60%, #1a2740 100%);
+      border: 1.5px solid rgba(234, 179, 8, 0.45);
+      border-radius: 14px;
+      padding: 28px 24px 22px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(11, 19, 36, 0.25);
+      margin-bottom: 18px;
+    }
+    .surpass-hero-score {
+      font-size: 74px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #ffffff;
+      margin: 10px 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .surpass-hero-score span {
+      font-size: 28px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-left: 2px;
+    }
+    .surpass-hero-note {
+      font-size: 13px;
+      font-weight: 800;
+      color: #f4c553;
+      margin: 6px 0 16px;
+    }
+    .surpass-hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+    .surpass-gold-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #eab308;
+      color: #111827;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .surpass-result-card {
+      background: var(--t-surface);
+      border: 1px solid var(--t-border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .surpass-result-card h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--t-ink);
+    }
+    .surpass-wrong-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--t-border);
+      font-size: 13px;
+    }
+    .surpass-wrong-row:last-child { border-bottom: none; }
+    .surpass-wrong-left {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .surpass-wrong-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+    .surpass-rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      background: var(--t-bg);
+      border: 1px solid var(--t-border);
+    }
+    .surpass-rank-row.top1 {
+      border-left: 4px solid #eab308;
+      background: rgba(234, 179, 8, 0.08);
+    }
+    .surpass-bar-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 48px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .surpass-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--t-border);
+      overflow: hidden;
+    }
+    .surpass-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #dc2626;
+    }
+    @media (max-width: 640px) {
+      .surpass-banner { padding: 16px 18px; }
+      .surpass-banner-title { font-size: 20px; }
+      .surpass-hero-score { font-size: 58px; }
+      .surpass-wrong-row { flex-direction: column; align-items: flex-start; }
+      .surpass-wrong-right { width: 100%; justify-content: flex-end; }
+      .surpass-bar-row { grid-template-columns: 115px 1fr 42px; }
+      .surpass-correct-stamp { width: 62px; height: 62px; font-size: 34px; top: 10px; right: 12px; }
+    }
+
   </style>
 </head>
 <body>
@@ -2448,7 +2700,8 @@
         ghosts: state.ghosts || {},
         resume: state.resume || null,
         missCounts: state.missCounts || {},
-        customWords: state.customWords || []
+        customWords: state.customWords || [],
+        surpass: state.surpass || { streak: 0, history: [], sectionMisses: {} }
       }
     };
   }
@@ -2469,9 +2722,455 @@
     if ('resume' in src) state.resume = src.resume || null;
     if (src.missCounts && typeof src.missCounts === 'object') state.missCounts = src.missCounts;
     if (Array.isArray(src.customWords)) state.customWords = src.customWords;
+    if (src.surpass && typeof src.surpass === 'object') state.surpass = src.surpass;
     saveState();
     syncHeader();
     renderHome();
+  }
+
+
+  // ==========================================
+  // Surpass Yourself Mode (TARGET LET Parity)
+  // ==========================================
+  function ensureSurpassState() {
+    if (!state.surpass || typeof state.surpass !== 'object') {
+      state.surpass = { streak: 0, history: [], sectionMisses: {} };
+    }
+    if (typeof state.surpass.streak !== 'number') state.surpass.streak = 0;
+    if (!Array.isArray(state.surpass.history)) state.surpass.history = [];
+    if (!state.surpass.sectionMisses || typeof state.surpass.sectionMisses !== 'object') state.surpass.sectionMisses = {};
+    return state.surpass;
+  }
+
+  function getSurpassWeekKey(dateObj = new Date()) {
+    const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+    const day = d.getDay(); // 0=Sun, 1=Mon, ...
+    const diffToMon = (day === 0 ? -6 : 1 - day);
+    d.setDate(d.getDate() + diffToMon);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${dd}`;
+  }
+
+  function getSurpassWeekBest() {
+    const sp = ensureSurpassState();
+    const wk = getSurpassWeekKey();
+    const weekRecs = sp.history.filter(r => r.weekKey === wk);
+    if (!weekRecs.length) return null;
+    return Math.max(...weekRecs.map(r => r.score));
+  }
+
+  function startSurpass() {
+    clearTimer();
+    starTabOrder = null;
+    ensureSurpassState();
+    const all = shuffle(getAllWords());
+    const total = Math.min(30, all.length);
+    if (!total) { showToast('出題できる単語がありません'); return; }
+    currentView = 'surpass';
+    session = {
+      mode: 'surpass',
+      words: all.slice(0, total),
+      index: 0,
+      answered: false,
+      lastCorrect: false,
+      lastInput: '',
+      lastEval: null,
+      correctCount: 0,
+      startTime: performance.now(),
+      wrongItems: [],
+      finishing: false,
+      resultRecord: null
+    };
+    renderSurpass();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function renderSurpass() {
+    if (!session || session.mode !== 'surpass') return;
+    const spState = ensureSurpassState();
+    const w = session.words[session.index];
+    const isStar = state.stars.includes(w.id);
+    const promptText = state.direction === 'word_to_meaning' ? w.word : w.meaning;
+    const answerText = state.direction === 'word_to_meaning' ? w.meaning : w.word;
+    const weekBest = getSurpassWeekBest();
+    const isLast = session.index === session.words.length - 1;
+
+    document.getElementById('app').innerHTML = `
+      <div class="surpass-top-meta">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button id="surpassHomeBtn" type="button" class="mini-pill">← 一覧へ</button>
+          <span style="font-size:15px; font-weight:900; color:var(--t-ink);">問 ${session.index + 1} / ${session.words.length}</span>
+          <span class="surpass-streak-pill">連続 ${spState.streak} 問</span>
+        </div>
+        <span style="font-size:12px; font-weight:800; color:var(--t-gold);">🏃 Surpass Yourself</span>
+      </div>
+      <div class="surpass-subline">
+        <span style="color:var(--t-blue);">✓ ${session.correctCount}</span>
+        <span>${weekBest !== null ? `今週のベスト ${weekBest}/${session.words.length}` : 'はじめての記録'}</span>
+      </div>
+
+      <div class="quiz-stage" style="position:relative;">
+        ${session.answered && session.lastCorrect ? `<div class="surpass-correct-stamp">正</div>` : ''}
+        <span class="sec-tag" style="background:var(--t-blue); color:#fff; border-color:var(--t-blue);"><span class="${getWordBadgeClass(w)}" style="background:rgba(255,255,255,0.2); color:#fff;">${formatWordNumber(w)}</span>${getSectionObj(w.section).label}・${w.pos}</span>
+        <h2 class="quiz-prompt">${promptText}${state.direction === 'word_to_meaning' && w.kanji ? `<span class="quiz-kanji">【${w.kanji}】</span>` : ''}</h2>
+
+        ${!session.answered ? `
+          <form id="surpassForm">
+            ${getRequiredSlotCount(w) >= 2 ? `
+              <div style="font-size:12px; font-weight:800; color:var(--t-sub); margin-bottom:6px;">意味を ${getRequiredSlotCount(w)} つ入力（順不同）</div>
+              <div class="multi-input-list">
+                ${getQuizMeanings(w).map((qm, idx) => {
+                  const cue = getMeaningCue(qm);
+                  return `
+                  <div class="multi-input-item">
+                    ${cue ? `<div style="padding-left:34px;"><span class="slot-cue-label">${escapeHtml(cue)}</span></div>` : ''}
+                    <div class="multi-input-row">
+                      <span class="multi-input-num">${idx + 1}</span>
+                      <input type="text" autocomplete="off" data-slot="${idx}"
+                        placeholder="${cue ? `${escapeHtml(cue)} の意味を入力...` : `意味 ${idx + 1} を入力...`}"
+                        class="underline-input hoichi multi-slot-input" />
+                    </div>
+                  </div>`;
+                }).join('')}
+              </div>
+            ` : `
+              ${renderSingleCueHtml(w)}
+              <input id="surpassInput" type="text" autocomplete="off"
+                placeholder="${state.direction === 'word_to_meaning' ? '現代語訳を入力...' : '古語を入力...'}"
+                class="underline-input hoichi" />
+            `}
+            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:20px;">
+              <button type="submit" class="btn-primary">確かめる</button>
+              <span style="font-size:11px; color:var(--t-muted);">Enter：確かめる・次へ ／ Sキーで★</span>
+            </div>
+          </form>
+        ` : `
+          <div class="surpass-ans-card">
+            <div style="font-size:11px; font-weight:800; color:var(--t-muted); margin-bottom:4px;">この単語の答え</div>
+            <div style="font-size:26px; font-weight:900; color:var(--t-ink); line-height:1.35;">${escapeHtml(answerText)}</div>
+            <div style="font-size:13px; color:var(--t-sub); margin-top:4px;">${escapeHtml(w.word)}${w.kanji ? `【${escapeHtml(w.kanji)}】` : ''}</div>
+          </div>
+
+          ${session.lastCorrect ? `
+            <div style="font-size:14px; font-weight:900; color:var(--t-blue); margin:6px 0 12px;">○ 正解</div>
+          ` : `
+            <div style="font-size:14px; font-weight:900; color:var(--t-red); margin:6px 0 4px;">× ちがう</div>
+            ${session.lastEval && session.lastEval.isMulti
+              ? renderSlotResultsHtml(session.lastEval)
+              : `<div style="font-size:13px; color:var(--t-sub); margin-bottom:10px;">あなたの解答：<span style="color:var(--t-red); font-weight:800;">${escapeHtml(session.lastInput || '（未入力）')}</span></div>`
+            }
+          `}
+
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:12px;">
+            <button id="surpassNextBtn" type="button" class="btn-primary">${isLast ? '集計して結果を見る →' : '次へ →'}</button>
+            <button id="surpassStarBtn" type="button" class="star-toggle-btn ${isStar ? 'starred' : ''}">
+              <span class="star-icon">${isStar ? '★' : '☆'}</span>
+              <span class="star-label">${isStar ? '苦手に入っている' : '苦手に入れる'}</span>
+            </button>
+            <span style="font-size:11px; color:var(--t-muted);">Enter：次へ ／ Sキーで★</span>
+          </div>
+          ${renderKotobaCardHtml(w, false, false)}
+        `}
+      </div>
+    `;
+
+    document.getElementById('surpassHomeBtn').addEventListener('click', renderHome);
+
+    if (!session.answered) {
+      const multiInputs = Array.from(document.querySelectorAll('#surpassForm .multi-slot-input'));
+      const singleInp = document.getElementById('surpassInput');
+      if (multiInputs.length) {
+        multiInputs[0].focus();
+        multiInputs.forEach((inp, idx) => {
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.isComposing && idx < multiInputs.length - 1) {
+              e.preventDefault();
+              multiInputs[idx + 1].focus();
+            }
+          });
+        });
+      } else if (singleInp) {
+        singleInp.focus();
+      }
+      document.getElementById('surpassForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rawArr = multiInputs.length ? multiInputs.map(el => el.value) : [singleInp ? singleInp.value : ''];
+        const evalRes = checkMultiMeaning(rawArr, w);
+        const ok = evalRes.allOk;
+        const displayInput = rawArr.map(s => s.trim()).filter(Boolean).join(' ／ ');
+        session.answered = true;
+        session.lastCorrect = ok;
+        session.lastInput = displayInput;
+        session.lastEval = evalRes;
+        if (ok) {
+          session.correctCount++;
+          spState.streak++;
+          removeTodayReview(w.id);
+        } else {
+          spState.streak = 0;
+          addTodayReview(w.id);
+          session.wrongItems.push({
+            word: w,
+            prompt: promptText,
+            answer: answerText,
+            userInput: displayInput || '—'
+          });
+        }
+        saveState();
+        renderSurpass();
+      });
+    } else {
+      document.getElementById('surpassStarBtn').addEventListener('click', () => {
+        toggleStar(w.id);
+        renderSurpass();
+      });
+      document.getElementById('surpassNextBtn').addEventListener('click', () => {
+        if (isLast) {
+          finishSurpass();
+        } else {
+          session.index++;
+          session.answered = false;
+          session.lastEval = null;
+          renderSurpass();
+        }
+      });
+      bindKotobaEvents();
+    }
+  }
+
+  function finishSurpass() {
+    if (!session || session.mode !== 'surpass' || session.finishing) return;
+    session.finishing = true;
+    const elapsedMs = Math.max(100, Math.round(performance.now() - session.startTime));
+    const spState = ensureSurpassState();
+    const now = new Date();
+    const weekKey = getSurpassWeekKey(now);
+    const total = session.words.length;
+    const score = session.correctCount;
+    const prevHistory = spState.history.slice();
+    const isFirstRecord = prevHistory.length === 0;
+    const prevBestScore = prevHistory.length ? Math.max(...prevHistory.map(r => r.score)) : -1;
+    const isNewBest = !isFirstRecord && score > prevBestScore;
+
+    const wrongSections = {};
+    for (const item of session.wrongItems) {
+      const sid = item.word.section;
+      wrongSections[sid] = (wrongSections[sid] || 0) + 1;
+      spState.sectionMisses[sid] = (spState.sectionMisses[sid] || 0) + 1;
+    }
+
+    const record = {
+      id: 'sp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      dateIso: now.toISOString(),
+      weekKey,
+      score,
+      total,
+      timeMs: elapsedMs,
+      wrongSections
+    };
+    spState.history.push(record);
+    if (spState.history.length > 200) spState.history = spState.history.slice(-200);
+    saveState();
+
+    session.resultRecord = record;
+    session.resultMeta = { isFirstRecord, isNewBest };
+
+    // Show brief "集計中..." interstitial just like TARGET LET
+    document.getElementById('app').innerHTML = `
+      <div style="min-height:46vh; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; color:var(--t-sub);">
+        集計中...
+      </div>
+    `;
+    setTimeout(() => {
+      if (currentView === 'surpass' && session && session.mode === 'surpass') {
+        renderSurpassResult();
+      }
+    }, 360);
+  }
+
+  function buildSurpassChartSvg(history) {
+    const pts = history.slice(-20);
+    const W = 720, H = 170;
+    const padL = 36, padR = 24, padT = 18, padB = 20;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const minScoreRaw = Math.min(...pts.map(p => p.score));
+    const minY = Math.max(0, Math.min(14, Math.floor(minScoreRaw / 2) * 2));
+    const maxY = 30;
+    const yOf = (val) => padT + plotH * (1 - (val - minY) / Math.max(1, maxY - minY));
+    const xOf = (idx) => pts.length === 1 ? (padL + plotW / 2) : (padL + (plotW * idx) / (pts.length - 1));
+
+    const bestScore = Math.max(...pts.map(p => p.score));
+    const y30 = yOf(30);
+    const y25 = yOf(25);
+    const yMin = yOf(minY);
+    const yBest = yOf(bestScore);
+
+    const polylinePoints = pts.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.score).toFixed(1)}`).join(' ');
+    const dotsHtml = pts.map((p, i) => {
+      const cx = xOf(i).toFixed(1);
+      const cy = yOf(p.score).toFixed(1);
+      const isLatest = i === pts.length - 1;
+      const d = new Date(p.dateIso);
+      const dtStr = `${d.getMonth() + 1}/${d.getDate()}`;
+      return `<circle cx="${cx}" cy="${cy}" r="${isLatest ? 5 : 3.8}" fill="${isLatest ? '#dc2626' : '#111827'}"><title>${dtStr}: ${p.score}/${p.total} (${formatClock(p.timeMs)})</title></circle>`;
+    }).join('');
+
+    return `
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="点数の推移グラフ">
+        <line x1="${padL}" y1="${y30}" x2="${W - padR}" y2="${y30}" stroke="#eab308" stroke-width="1.5" />
+        <text x="${padL - 8}" y="${y30 + 4}" text-anchor="end" font-size="11" font-weight="700" fill="#94a3b8">30</text>
+        ${25 > minY ? `
+          <line x1="${padL}" y1="${y25}" x2="${W - padR}" y2="${y25}" stroke="#e2e8f0" stroke-width="1" />
+          <text x="${padL - 8}" y="${y25 + 4}" text-anchor="end" font-size="11" font-weight="700" fill="#94a3b8">25</text>
+        ` : ''}
+        <line x1="${padL}" y1="${yMin}" x2="${W - padR}" y2="${yMin}" stroke="#e2e8f0" stroke-width="1" />
+        <text x="${padL - 8}" y="${yMin + 4}" text-anchor="end" font-size="11" font-weight="700" fill="#94a3b8">${minY}</text>
+        <line x1="${padL}" y1="${yBest}" x2="${W - padR}" y2="${yBest}" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 4" />
+        ${pts.length > 1 ? `<polyline fill="none" stroke="#111827" stroke-width="2" points="${polylinePoints}" />` : ''}
+        ${dotsHtml}
+      </svg>
+    `;
+  }
+
+  function renderSurpassResult() {
+    if (!session || session.mode !== 'surpass' || !session.resultRecord) return;
+    const spState = ensureSurpassState();
+    const rec = session.resultRecord;
+    const { isFirstRecord, isNewBest } = session.resultMeta || {};
+
+    // Weekly ranking: score desc, time asc
+    const weekRecs = spState.history
+      .filter(r => r.weekKey === rec.weekKey)
+      .slice()
+      .sort((a, b) => (b.score - a.score) || (a.timeMs - b.timeMs));
+    const myRank = Math.max(1, weekRecs.findIndex(r => r.id === rec.id) + 1);
+
+    // Top 5 missed sections across all Surpass history
+    const missEntries = Object.entries(spState.sectionMisses || {})
+      .filter(([, cnt]) => cnt > 0)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5);
+    const maxMiss = missEntries.length ? missEntries[0][1] : 1;
+
+    const statusBadgeText = isFirstRecord
+      ? '初記録として保存'
+      : (isNewBest ? '自己ベスト更新！' : '記録を保存したよ');
+    const rankLineText = rec.score >= 25
+      ? '✨ 25点到達！昇段ライン達成！'
+      : '25点から昇段があるよ';
+
+    const fmtMD = (iso) => {
+      const d = new Date(iso);
+      return `${d.getMonth() + 1}/${String(d.getDate()).padStart(2, '0')}`;
+    };
+
+    document.getElementById('app').innerHTML = `
+      <div class="surpass-hero">
+        <div style="display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:800; color:#f4c553;">
+          <span>🏃 Surpass Yourself</span>
+          <span style="color:#94a3b8; font-weight:700;">古文単語・全範囲 ${rec.total}問</span>
+        </div>
+        <div class="surpass-hero-score">${rec.score}<span>/${rec.total}</span></div>
+        <div class="surpass-hero-note">${rankLineText}</div>
+        <div class="surpass-hero-meta">
+          <span>⏱ ${formatClock(rec.timeMs)}</span>
+          <span>今週 ${weekRecs.length}回の中で <strong>${myRank}位</strong></span>
+          <span class="surpass-gold-badge">${statusBadgeText}</span>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:12px; margin-bottom:20px; flex-wrap:wrap;">
+        <button id="surpassRetryBtn" type="button" class="btn-primary" style="min-width:140px;">もう一度挑む</button>
+        <button id="surpassBackHomeBtn" type="button" class="btn-outline" style="min-width:110px;">一覧へ</button>
+      </div>
+
+      <div class="surpass-result-card">
+        <h3>今回まちがえた問題 (${session.wrongItems.length})</h3>
+        ${session.wrongItems.length === 0 ? `
+          <div style="font-size:13px; font-weight:800; color:var(--t-blue); padding:8px 0;">🎉 全問正解！パーフェクトです！</div>
+        ` : session.wrongItems.map((item, idx) => {
+          const isSt = state.stars.includes(item.word.id);
+          return `
+            <div class="surpass-wrong-row">
+              <div class="surpass-wrong-left" data-open-word="${idx}" title="クリックでことばカードを表示">
+                <span style="font-size:11px; color:var(--t-muted); font-weight:700;">${escapeHtml(getSectionObj(item.word.section).label)}</span>
+                <span class="${getWordBadgeClass(item.word)}" style="font-size:10px; padding:1px 6px;">${formatWordNumber(item.word)}</span>
+                <strong style="color:var(--t-ink);">${escapeHtml(item.prompt)}</strong>
+              </div>
+              <div class="surpass-wrong-right">
+                <span style="color:var(--t-red); font-weight:700;">${escapeHtml(item.userInput)}</span>
+                <span style="color:var(--t-muted);">→</span>
+                <strong style="color:var(--t-blue);">${escapeHtml(item.answer)}</strong>
+                <button type="button" class="surpass-res-star" data-star-id="${escapeHtml(item.word.id)}" style="background:none; border:none; font-size:19px; cursor:pointer; color:${isSt ? '#f59e0b' : 'var(--t-border-strong)'}; padding:0 2px;" title="苦手に入れる / 外す">${isSt ? '★' : '☆'}</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="surpass-result-card">
+        <h3>点数の推移</h3>
+        ${buildSurpassChartSvg(spState.history)}
+      </div>
+
+      <div class="surpass-result-card">
+        <h3>今週の自分ランキング (${weekRecs.length}回)</h3>
+        <p style="font-size:12px; color:var(--t-muted); margin:-4px 0 12px;">順位は毎週月曜0時に新しくなるよ。点数の推移とまちがい元の記録はそのまま。</p>
+        ${weekRecs.map((r, i) => {
+          const isCur = r.id === rec.id;
+          return `
+            <div class="surpass-rank-row ${i === 0 ? 'top1' : ''}">
+              <div style="display:flex; align-items:center; gap:14px;">
+                <strong style="width:20px; text-align:center; font-size:14px; color:${i === 0 ? '#b45309' : 'var(--t-sub)'};">${i + 1}</strong>
+                <strong style="font-size:15px; color:var(--t-ink);">${r.score}/${r.total}</strong>
+                <span style="font-size:13px; color:var(--t-sub); font-weight:700;">${formatClock(r.timeMs)}</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:12px; color:var(--t-muted); font-weight:700;">${fmtMD(r.dateIso)}</span>
+                ${isCur ? `<span class="surpass-gold-badge" style="padding:2px 8px; font-size:11px;">今回</span>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="surpass-result-card">
+        <h3>学ぶべき内容</h3>
+        <div style="font-size:12px; color:var(--t-muted); font-weight:700; margin:-4px 0 12px;">まちがいが多い単元</div>
+        ${missEntries.length === 0 ? `
+          <div style="font-size:13px; color:var(--t-sub);">まだ間違いの記録がありません。</div>
+        ` : missEntries.map(([secId, cnt]) => {
+          const pct = Math.max(6, Math.round((cnt / maxMiss) * 100));
+          return `
+            <div class="surpass-bar-row">
+              <span style="font-weight:700; color:var(--t-sub); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(getSectionObj(secId).label)}</span>
+              <div class="surpass-bar-track"><div class="surpass-bar-fill" style="width:${pct}%;"></div></div>
+              <strong style="text-align:right; color:#dc2626;">${cnt}問</strong>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    document.getElementById('surpassRetryBtn').addEventListener('click', startSurpass);
+    document.getElementById('surpassBackHomeBtn').addEventListener('click', renderHome);
+    document.querySelectorAll('.surpass-res-star').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleStar(btn.dataset.starId);
+        renderSurpassResult();
+      });
+    });
+    document.querySelectorAll('[data-open-word]').forEach(el => {
+      el.addEventListener('click', () => {
+        const item = session.wrongItems[Number(el.dataset.openWord)];
+        if (item && item.word) openKotobaModal(item.word, {});
+      });
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   function openSyncModal() {
@@ -3143,6 +3842,26 @@
           <p class="mode-desc">選択範囲（${pool.length}語）の語源・解説を見る。</p>
         </button>
       </div>
+      <button id="startSurpassBtn" type="button" class="surpass-banner">
+        <div>
+          <div class="surpass-kicker">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4" r="2"/><path d="M10 21l2-6 4 2 2 4"/><path d="M6 17l3-4 4-3 3 2 3-2"/><path d="M7 10l3-2 3 1"/></svg>
+            SURPASS
+          </div>
+          <h2 class="surpass-banner-title">Surpass Yourself</h2>
+          <div class="surpass-banner-sub">過去の自分に勝つ</div>
+          <p class="surpass-banner-desc">全範囲から30問・相手は過去の自分だけです。</p>
+        </div>
+        <div class="surpass-banner-icon" aria-hidden="true">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="15.5" cy="4.5" r="2"/>
+            <path d="M4 20h5v-3h4v-3h4"/>
+            <path d="M9.5 14.5l2.5-3.5 3 1.5 2.5-2.5"/>
+            <path d="M12 11l-2.5-1.5-2 2"/>
+            <path d="M12 11l2.5 3.5-1 3.5"/>
+          </svg>
+        </div>
+      </button>
     `;
 
     let starListHtml = '';
@@ -3253,6 +3972,8 @@
         }
       });
     }
+    const spBtn = document.getElementById('startSurpassBtn');
+    if (spBtn) spBtn.addEventListener('click', startSurpass);
     const olb = document.getElementById('openWordListBtn');
     if (olb) olb.addEventListener('click', openWordListModal);
     document.querySelectorAll('.star-inline-btn').forEach(btn => {
@@ -4732,6 +5453,14 @@
           if (curW) toggleStar(curW.id);
           return;
         }
+        if (currentView === 'surpass' && session && !session.finishing) {
+          e.preventDefault();
+          const sBtn = document.getElementById('surpassStarBtn');
+          if (sBtn) { sBtn.click(); return; }
+          const curW = session.words && session.words[session.index];
+          if (curW) { toggleStar(curW.id); renderSurpass(); }
+          return;
+        }
         if (currentView === 'match' && session && session.selectedUid) {
           const selTile = session.tiles && session.tiles.find(t => t.uid === session.selectedUid);
           if (selTile && selTile.pairId) {
@@ -4747,6 +5476,12 @@
       if (e.code === 'Space') { e.preventDefault(); session.flipped = !session.flipped; renderFlash(); }
       else if (e.code === 'ArrowRight') { session.index = (session.index + 1) % session.words.length; session.flipped = false; renderFlash(); }
       else if (e.code === 'ArrowLeft') { session.index = (session.index - 1 + session.words.length) % session.words.length; session.flipped = false; renderFlash(); }
+    } else if (currentView === 'surpass' && session && session.answered && !session.finishing && (e.code === 'Enter' || e.code === 'NumpadEnter')) {
+      if (e.isComposing || e.repeat) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const btn = document.getElementById('surpassNextBtn');
+      if (btn) btn.click();
     } else if ((currentView === 'learn' || currentView === 'write') && session && session.answered && (e.code === 'Enter' || e.code === 'NumpadEnter')) {
       if (e.isComposing || e.repeat) return;
       e.preventDefault();
